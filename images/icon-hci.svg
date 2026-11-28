@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <!-- * الشاشة: إطار بلا تعبئة -->
+  <rect x="8" y="10" width="40" height="28" rx="4" fill="none" stroke="#1f4fd1" stroke-width="4"/>
+  <!-- * قاعدة الشاشة وعمودها -->
+  <path d="M20 46h16M28 38v8" stroke="#1f4fd1" stroke-width="4" stroke-linecap="round"/>
+  <!-- * المؤشّر الأحمر: المستخدم يتفاعل -->
+  <path d="M34 24l14 6-6 2-2 6z" fill="#e8461e" stroke="#e8461e" stroke-width="2" stroke-linejoin="round"/>
+</svg>

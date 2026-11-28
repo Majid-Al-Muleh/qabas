@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- * اللغة العربية، والاتجاه من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- # ترميز الحروف: يمنع ظهور العربية رموزًا غريبة -->
+  <meta charset="UTF-8">
+  <!-- # عرض الصفحة بعرض شاشة الجهاز: أساس التصميم المتجاوب -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- # وصف الصفحة لمحرّكات البحث -->
+  <meta name="description" content="قبس: ملخّصات مراجعة لمواد السنة الثانية بكلية علوم الحاسوب وتقانة المعلومات، جامعة ابن سينا">
+  <!-- # العنوان الظاهر على تبويب المتصفّح -->
+  <title>قبس — الرئيسية</title>
+  <!-- # أيقونة التبويب: الشعار نفسه -->
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <!-- * ربط ملف CSS الخارجي (البند 12) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+  <!-- * رأس الموقع: الشعار والتنقّل (البند 2) -->
+  <header class="site-header">
+    <!-- # الشعار رابط إلى الرئيسية -->
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار قبس: شعلة فوق ثلاث صفحات" width="44" height="44">
+      <span class="brand-name">قَبَس</span>
+    </a>
+
+    <!-- * قائمة التنقّل بين الصفحات: مسارات نسبية (البند 3) -->
+    <nav aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a class="active" href="index.html">الرئيسية</a></li>
+        <li><a href="hci.html">HCI</a></li>
+        <li><a href="oop.html">OOP</a></li>
+        <li><a href="is.html">IS</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- * المحتوى الرئيسي للصفحة (البند 2) -->
+  <main>
+
+    <!-- * قسم البطل: أول ما يراه الزائر -->
+    <section class="hero">
+      <figure class="hero-art">
+        <img src="images/hero.svg" alt="ثلاث صفحات ملخّصات، تعلوها شعلة" width="420" height="340">
+      </figure>
+
+      <p class="kicker">ملخّصات مراجعة · جامعة ابن سينا</p>
+      <!-- ! عنوان h1 واحد فقط في الصفحة (البند 5) -->
+      <h1>قبسٌ من كل مادة</h1>
+      <p class="lead">ملخّصات لمواد السنة الثانية بكلية علوم الحاسوب وتقانة المعلومات، مبنيّة على شرائح المحاضرات الرسمية، ومعها أسئلة تختبر بها نفسك قبل الامتحان.</p>
+
+      <p class="actions">
+        <!-- # رابط داخل الصفحة نفسها: ينزل إلى قسم المواد -->
+        <a class="btn primary" href="#courses">ابدأ بالمواد</a>
+        <a class="btn ghost" href="contact.html">أبلغ عن خطأ</a>
+      </p>
+    </section>
+
+    <!-- * قسم المواد: id يستقبل رابط «ابدأ بالمواد» -->
+    <section class="courses" id="courses">
+      <h2>المواد</h2>
+      <p class="section-note">اختر مادة لتصل إلى ملخّصها وأسئلتها مباشرة.</p>
+
+      <!-- # البطاقات: كل بطاقة رابط كامل إلى صفحة مادتها -->
+      <div class="cards">
+        <a class="card" href="hci.html">
+          <img src="images/icon-hci.svg" alt="أيقونة شاشة ومؤشّر" width="56" height="56">
+          <h3>التفاعل بين الإنسان والحاسوب</h3>
+          <p>قابلية الاستخدام، والتصميم المتمحور حول المستخدم، ومبادئ Nielsen العشرة.</p>
+          <span class="tag">HCI</span>
+        </a>
+
+        <a class="card" href="oop.html">
+          <img src="images/icon-oop.svg" alt="أيقونة قوسين حول صنف" width="56" height="56">
+          <h3>البرمجة كائنية التوجّه</h3>
+          <p>الأصناف والكائنات، والمُنشئات، والتغليف، بأمثلة Java قصيرة.</p>
+          <span class="tag">OOP</span>
+        </a>
+
+        <a class="card" href="is.html">
+          <img src="images/icon-is.svg" alt="أيقونة قاعدة بيانات" width="56" height="56">
+          <h3>مقدّمة في نظم المعلومات</h3>
+          <p>أنواع نظم المعلومات ومكوّناتها، وخصائص العالم الرقمي وأخلاقياته.</p>
+          <span class="tag">IS</span>
+        </a>
+
+        <!-- ? بطاقة غير قابلة للنقر: ليست رابطًا -->
+        <article class="card soon">
+          <img src="images/icon-soon.svg" alt="أيقونة علامة زائد" width="56" height="56">
+          <h3>مواد قادمة</h3>
+          <p>تُضاف مواد أخرى مع الوقت، ومعها تدريب ومراجعة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- * الأسئلة الشائعة: أجوبة سريعة عن الموقع -->
+    <section class="faq" id="faq">
+      <h2>أسئلة شائعة</h2>
+
+      <div class="qa-list">
+        <div class="qa">
+          <h3>ما هذا الموقع؟</h3>
+          <p>موقع مراجعة يلخّص مواد من السنة الثانية، صفحةً لكل مادة.</p>
+        </div>
+
+        <div class="qa">
+          <h3>ما مصدر الملخّصات؟</h3>
+          <p>شرائح المحاضرات الرسمية لكل مادة، وما زاد عليها يُعلَّم أنه للفهم فقط.</p>
+        </div>
+
+        <div class="qa">
+          <h3>هل يغني عن المحاضرات؟</h3>
+          <p>لا. هو للمراجعة بعد الدرس، لا بديل عنه.</p>
+        </div>
+
+        <div class="qa">
+          <h3>وجدت خطأً في ملخّص، فماذا أفعل؟</h3>
+          <!-- # رابط داخل الفقرة إلى صفحة التواصل -->
+          <p>أرسله من <a href="contact.html">صفحة التواصل</a>، واذكر المادة والموضع.</p>
+        </div>
+
+        <div class="qa">
+          <h3>هل ستُضاف مواد أخرى؟</h3>
+          <p>نعم، تباعًا، كما تشير بطاقة «مواد قادمة».</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- * تذييل الموقع: يتكرّر في الصفحات الخمس (البند 2) -->
+  <footer class="site-footer">
+    <div class="foot-cols">
+      <section>
+        <h2>عن المشروع</h2>
+        <p>مشروع عملي لمادة تقنيات الإنترنت وتصميم الويب 2، جامعة ابن سينا.</p>
+      </section>
+
+      <section>
+        <h2>روابط سريعة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="hci.html">HCI</a></li>
+          <li><a href="oop.html">OOP</a></li>
+          <li><a href="is.html">IS</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>المصادر</h2>
+        <!-- ! رابط خارجي واحد على الأقل (البند 8) -->
+        <p>الملخّصات مبنيّة على شرائح محاضرات المواد. ومرجع إضافي:
+          <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>الفريق</h2>
+        <p>ماجد عبده حسن آل مصلح · محمد عثمان علي محمد · أمجد خاطر بلتون</p>
+      </section>
+    </div>
+
+    <p class="copy">© 2026 قَبَس. جميع الحقوق محفوظة للفريق.</p>
+  </footer>
+</body>
+</html>

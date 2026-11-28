@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340">
+  <!-- * ظلّ خفيف تحت الصفحات -->
+  <ellipse cx="210" cy="332" rx="170" ry="8" fill="#1f4fd1" opacity=".25"/>
+
+  <!-- * الصفحة اليسرى: HCI، مائلة 9 درجات -->
+  <g transform="rotate(-9 140 210)">
+    <rect x="45" y="96" width="190" height="230" rx="10" fill="#1f4fd1" opacity=".35" transform="translate(6 8)"/>
+    <rect x="45" y="96" width="190" height="230" rx="10" fill="#ffffff"/>
+    <rect x="45" y="96" width="190" height="34" rx="10" fill="#1f4fd1"/>
+    <rect x="45" y="118" width="190" height="12" fill="#1f4fd1"/>
+    <text x="90" y="119" text-anchor="middle" font-family="Playpen Sans Arabic, IBM Plex Sans Arabic, sans-serif" font-size="15" font-weight="700" fill="#ffffff">HCI</text>
+    <rect x="70" y="152" width="140" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="70" y="172" width="110" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="70" y="192" width="125" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="70" y="222" width="140" height="44" rx="6" fill="none" stroke="#c9d5f2" stroke-width="3"/>
+    <rect x="82" y="236" width="80" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="82" y="250" width="56" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="70" y="286" width="90" height="8" rx="4" fill="#c9d5f2"/>
+  </g>
+
+  <!-- * الصفحة اليمنى: OOP، مائلة 8 درجات -->
+  <g transform="rotate(8 280 210)">
+    <rect x="185" y="96" width="190" height="230" rx="10" fill="#1f4fd1" opacity=".35" transform="translate(6 8)"/>
+    <rect x="185" y="96" width="190" height="230" rx="10" fill="#ffffff"/>
+    <rect x="185" y="96" width="190" height="34" rx="10" fill="#1f4fd1"/>
+    <rect x="185" y="118" width="190" height="12" fill="#1f4fd1"/>
+    <text x="330" y="119" text-anchor="middle" font-family="Playpen Sans Arabic, IBM Plex Sans Arabic, sans-serif" font-size="15" font-weight="700" fill="#ffffff">OOP</text>
+    <rect x="210" y="152" width="140" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="210" y="172" width="110" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="210" y="192" width="125" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="210" y="222" width="140" height="44" rx="6" fill="none" stroke="#c9d5f2" stroke-width="3"/>
+    <rect x="222" y="236" width="80" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="222" y="250" width="56" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="210" y="286" width="90" height="8" rx="4" fill="#c9d5f2"/>
+  </g>
+
+  <!-- * الصفحة الأمامية، مستقيمة -->
+  <g>
+    <rect x="115" y="96" width="190" height="230" rx="10" fill="#1f4fd1" opacity=".35" transform="translate(6 8)"/>
+    <rect x="115" y="96" width="190" height="230" rx="10" fill="#ffffff"/>
+    <rect x="115" y="96" width="190" height="34" rx="10" fill="#1f4fd1"/>
+    <rect x="115" y="118" width="190" height="12" fill="#1f4fd1"/>
+    <text x="210" y="119" text-anchor="middle" font-family="Playpen Sans Arabic, IBM Plex Sans Arabic, sans-serif" font-size="15" font-weight="700" fill="#ffffff">قبس</text>
+    <rect x="140" y="152" width="140" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="140" y="172" width="110" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="140" y="192" width="125" height="8" rx="4" fill="#c9d5f2"/>
+    <rect x="140" y="222" width="140" height="44" rx="6" fill="none" stroke="#c9d5f2" stroke-width="3"/>
+    <rect x="152" y="236" width="80" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="152" y="250" width="56" height="6" rx="3" fill="#c9d5f2"/>
+    <rect x="140" y="286" width="90" height="8" rx="4" fill="#c9d5f2"/>
+  </g>
+
+  <!-- * الشعلة فوق الصفحات: خارجية حمراء وقلب أصفر -->
+  <path d="M210 8c11 18 26 27 26 48 0 16-11 27-26 27s-26-11-26-27c0-13 7-21 12-32 2 9 6 13 11 16-2-11-2-21 3-32z" fill="#e8461e"/>
+  <path d="M210 38c7 11 13 17 13 26 0 9-6 14-13 14s-13-5-13-14c0-7 4-11 7-15 2 4 4 6 6 7 0-7-1-11 0-18z" fill="#ffb020"/>
+</svg>
