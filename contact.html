@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- * اللغة العربية، والاتجاه من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- # الرأس نفسه في الرئيسية، ولا يتغيّر إلا الوصف والعنوان -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قبس: تواصل مع فريق الموقع، وأبلغ عن خطأ في ملخّص">
+  <title>قبس — تواصل</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- * رأس الموقع: منسوخ من الرئيسية، و active على تواصل -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار قبس: شعلة فوق ثلاث صفحات" width="44" height="44">
+      <span class="brand-name">قَبَس</span>
+    </a>
+
+    <nav aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="hci.html">HCI</a></li>
+        <li><a href="oop.html">OOP</a></li>
+        <li><a href="is.html">IS</a></li>
+        <!-- ! الصفحة الحالية -->
+        <li><a class="active" href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="course-page">
+
+    <!-- * مسار التنقّل -->
+    <nav class="breadcrumb" aria-label="مسار التنقّل">
+      <ol>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li aria-current="page">تواصل</li>
+      </ol>
+    </nav>
+
+    <!-- * مقدّمة الصفحة: العنوان الوحيد h1 (البند 5) -->
+    <section class="course-intro">
+      <img src="images/logo.svg" alt="شعار قبس" width="64" height="64">
+      <div>
+        <p class="kicker">رأيك يحسّن الملخّصات</p>
+        <h1>تواصل معنا</h1>
+        <p class="lead">وجدت خطأً في ملخّص، أو عندك اقتراح لمادة أو سؤال؟ اكتب لنا، ونراجع كل رسالة.</p>
+      </div>
+    </section>
+
+    <div class="course-layout">
+
+      <!-- * معلومات التواصل: aside لأنها مساعدة للنموذج (البند 4) -->
+      <aside class="contact-aside">
+        <h2>قبل أن تكتب</h2>
+        <!-- # قائمة مرقّمة: خطوات بترتيب (البند 7) -->
+        <ol>
+          <li>اختر المادة التي فيها الخطأ.</li>
+          <li>اذكر رقم المحاضرة والموضع.</li>
+          <li>اكتب الصواب ومصدره إن عرفته.</li>
+        </ol>
+
+        <h2>طرق أخرى</h2>
+        <ul>
+          <!-- TODO ضع بريدك هنا، وفي action النموذج -->
+          <li>البريد: <a href="mailto:Majid99hw@gmail.com">Majid99hw@gmail.com</a></li>
+          <!-- # رابط خارجي يفتح في تبويب جديد (البند 8) -->
+          <li>الكود: <a href="https://github.com/Majid-Al-Muleh/qabas" target="_blank" rel="noopener">مستودع قبس على GitHub</a></li>
+        </ul>
+      </aside>
+
+      <div class="course-content">
+
+        <!-- * نموذج التواصل (البند 9) -->
+        <section id="form">
+          <h2>أرسل رسالة</h2>
+          <p class="section-note">الحقول المعلَّمة بـ * مطلوبة.</p>
+
+          <!-- ! mailto: يفتح برنامج البريد عند الزائر والرسالة جاهزة، بلا خادم ولا JavaScript -->
+          <form class="contact-form" action="mailto:EMAIL" method="post" enctype="text/plain">
+
+            <!-- * fieldset يجمع الحقول المترابطة، و legend عنوانها -->
+            <fieldset>
+              <legend>بياناتك</legend>
+
+              <div class="field">
+                <!-- # for في label = id في الحقل: يربطهما -->
+                <label for="name">الاسم *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+
+              <div class="field">
+                <label for="email">البريد الإلكتروني *</label>
+                <!-- # type="email": المتصفّح يتحقّق من صيغة البريد -->
+                <input type="email" id="email" name="email" required dir="ltr" placeholder="name@example.com">
+                <small class="hint">لنردّ عليك فقط.</small>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>رسالتك</legend>
+
+              <div class="field">
+                <label for="course">المادة</label>
+                <select id="course" name="course">
+                  <option value="عام">عام</option>
+                  <option value="HCI">HCI</option>
+                  <option value="OOP">OOP</option>
+                  <option value="IS">IS</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="message">الرسالة *</label>
+                <textarea id="message" name="message" rows="6" required></textarea>
+                <small class="hint">إن كان خطأً في ملخّص، فاذكر المحاضرة والموضع.</small>
+              </div>
+            </fieldset>
+
+            <!-- ! زرّ الإرسال كما في البند: input type="submit" -->
+            <input class="btn primary" type="submit" value="إرسال">
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- * التذييل: منسوخ من الرئيسية كما هو -->
+  <footer class="site-footer">
+    <div class="foot-cols">
+      <section>
+        <h2>عن المشروع</h2>
+        <p>مشروع عملي لمادة تقنيات الإنترنت وتصميم الويب 2، جامعة ابن سينا.</p>
+      </section>
+
+      <section>
+        <h2>روابط سريعة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="hci.html">HCI</a></li>
+          <li><a href="oop.html">OOP</a></li>
+          <li><a href="is.html">IS</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>المصادر</h2>
+        <p>الملخّصات مبنيّة على شرائح محاضرات المواد. ومرجع إضافي:
+          <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>الفريق</h2>
+        <p>ماجد عبده حسن آل مصلح · محمد عثمان علي محمد · أمجد خاطر بلتون</p>
+      </section>
+    </div>
+
+    <p class="copy">© 2026 قَبَس. جميع الحقوق محفوظة للفريق.</p>
+  </footer>
+</body>
+</html>

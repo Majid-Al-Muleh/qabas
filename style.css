@@ -654,3 +654,105 @@ summary:focus-visible {
   outline: 3px solid #1f4fd1;
   outline-offset: 2px;
 }
+
+
+/* ================================================== */
+/* * صفحة التواصل                                       */
+/* ================================================== */
+
+/* * العمود الجانبي: معلومات التواصل */
+.contact-aside {
+  flex: 0 0 260px;
+  padding: 20px;
+  background-color: #f7f9fe;
+  border: 1px solid #d5ddeb;
+  border-radius: 4px;
+}
+
+.contact-aside h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.contact-aside ol,
+.contact-aside ul {
+  padding-inline-start: 20px;   /* # مكان الأرقام والنقاط */
+  margin-bottom: 20px;
+}
+
+.contact-aside li {
+  margin-block: 4px;
+  font-size: 15px;
+}
+
+.contact-aside a {
+  color: #1f4fd1;
+}
+
+/* * النموذج: عرض مريح للقراءة */
+.contact-form {
+  max-width: 36em;
+}
+
+/* * كل مجموعة حقول في إطار، وعنوانها على حدّه */
+fieldset {
+  padding: 8px 20px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #d5ddeb;
+  border-radius: 4px;
+}
+
+legend {
+  padding-inline: 8px;
+  font-weight: 700;
+  color: #1f4fd1;
+}
+
+/* * الحقل: التسمية فوقه، والتلميح تحته */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+/* # [type="text"]: محدِّد بالسِمة، يختار الحقول من هذا النوع فقط */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  padding: 10px 12px;
+  font: inherit;            /* ! الحقول لا ترث خطّ الصفحة تلقائيًّا */
+  border: 1px solid #9fb0d6;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+textarea {
+  resize: vertical;         /* # يُكبَّر طولًا فقط، فلا يكسر العرض */
+}
+
+/* ? إطار أزرق للحقل الذي يكتب فيه المستخدم */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1f4fd1;
+  outline-offset: 1px;
+}
+
+.hint {
+  font-size: 14px;
+  color: #6b7285;
+}
+
+/* * زرّ الإرسال: شكل .btn.primary، مع إزالة ما يضعه المتصفّح للأزرار */
+.contact-form input[type="submit"] {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
