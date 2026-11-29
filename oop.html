@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!-- * اللغة العربية، والاتجاه من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- # الرأس نفسه في الرئيسية، ولا يتغيّر إلا الوصف والعنوان -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قبس: ملخّص مراجعة لمادة البرمجة كائنية التوجّه (OOP) بلغة Java، مع أسئلة للاختبار الذاتي">
+  <title>قبس — البرمجة كائنية التوجّه (OOP)</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- * رأس الموقع: منسوخ من الرئيسية، و active على OOP -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار قبس: شعلة فوق ثلاث صفحات" width="44" height="44">
+      <span class="brand-name">قَبَس</span>
+    </a>
+
+    <nav aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="hci.html">HCI</a></li>
+        <!-- ! الصفحة الحالية -->
+        <li><a class="active" href="oop.html">OOP</a></li>
+        <li><a href="is.html">IS</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="course-page">
+
+    <!-- * مسار التنقّل: قائمة مرقّمة لأن ترتيبه مهمّ (البند 7) -->
+    <nav class="breadcrumb" aria-label="مسار التنقّل">
+      <ol>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#courses">المواد</a></li>
+        <!-- # الصفحة الحالية: نصّ لا رابط -->
+        <li aria-current="page">OOP</li>
+      </ol>
+    </nav>
+
+    <!-- * مقدّمة المادة: العنوان الوحيد h1 في الصفحة (البند 5) -->
+    <section class="course-intro">
+      <img src="images/icon-oop.svg" alt="أيقونة قوسين حول صنف" width="64" height="64">
+      <div>
+        <p class="kicker">ملخّص مراجعة · المحاضرات 01–04</p>
+        <h1>البرمجة كائنية التوجّه</h1>
+        <p class="lead">الأصناف والكائنات، ومفاهيم OOP الأربعة، وأساسيات Java، وهياكل البيانات والمصفوفات. الملخّص من شرائح المحاضرات، والأمثلة بلغة Java.</p>
+      </div>
+    </section>
+
+    <!-- * التخطيط: فهرس جانبي + المحتوى -->
+    <div class="course-layout">
+
+      <!-- * الفهرس الجانبي: aside لأنه محتوى مساعد (البند 4) -->
+      <aside class="toc" aria-label="فهرس الصفحة">
+        <p class="toc-title">في هذه الصفحة</p>
+
+        <!-- # رابط مفرد خارج المحاضرات -->
+        <a class="toc-top" href="#lectures">جدول المحاضرات</a>
+
+        <!-- * كل محاضرة مجموعة تُطوى: العنوان رابط، وتحته موضوعاتها -->
+        <details open>
+          <summary>المحاضرة 01</summary>
+          <ol>
+            <li><a href="#lec-01">مدخل إلى OOP</a></li>
+            <li><a href="#l1-1">الصنف والكائن</a></li>
+            <li><a href="#l1-2">المفاهيم الأربعة</a></li>
+            <li><a href="#l1-3">من الكتابة إلى التشغيل</a></li>
+            <li><a href="#l1-4">مثال: Encapsulation</a></li>
+            <li><a href="#l1-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>المحاضرة 02</summary>
+          <ol>
+            <li><a href="#lec-02">الأصناف وأساسيات Java</a></li>
+            <li><a href="#l2-1">أجزاء الصنف</a></li>
+            <li><a href="#l2-2">كلمات يجب تمييزها</a></li>
+            <li><a href="#l2-3">مثال: المُنشئ</a></li>
+            <li><a href="#l2-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>المحاضرة 03</summary>
+          <ol>
+            <li><a href="#lec-03">هياكل البيانات في Java</a></li>
+            <li><a href="#l3-1">إطار المجموعات</a></li>
+            <li><a href="#l3-2">هياكل غير خطية</a></li>
+            <li><a href="#l3-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>المحاضرة 04</summary>
+          <ol>
+            <li><a href="#lec-04">المصفوفات والحلقات</a></li>
+            <li><a href="#l4-1">أهم النقاط</a></li>
+            <li><a href="#l4-2">مثال: حلقتان متداخلتان</a></li>
+            <li><a href="#l4-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <div class="course-content">
+
+        <!-- * جدول المحاضرات: يقابل «جدول صفحة الكليات» (البند 6) -->
+        <section id="lectures">
+          <h2>جدول المحاضرات</h2>
+          <table>
+            <!-- # caption: عنوان الجدول، يقرؤه قارئ الشاشة -->
+            <caption>محاضرات المادة التي يغطّيها الملخّص</caption>
+            <thead>
+              <tr>
+                <!-- # scope="col": هذه الخلية عنوان لعمودها -->
+                <th scope="col">رقم</th>
+                <th scope="col">العنوان</th>
+                <th scope="col">التاريخ</th>
+                <th scope="col">أهم الموضوعات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td><a href="#lec-01">Introduction to OOP</a></td>
+                <td>17/10/2026</td>
+                <td>الصنف والكائن، والمفاهيم الأربعة، وUML، وJava</td>
+              </tr>
+              <tr>
+                <td>02</td>
+                <td><a href="#lec-02">Introduction to Java</a></td>
+                <td>24/10/2026</td>
+                <td>الصنف، وpublic وprivate، وstatic وfinal، والمُنشئ، وString</td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td><a href="#lec-03">Data Structures in Java</a></td>
+                <td>21/11/2026</td>
+                <td>List وSet وQueue وMap، والمخطّط والشجرة</td>
+              </tr>
+              <tr>
+                <td>04</td>
+                <td><a href="#lec-04">Arrays and Loops</a></td>
+                <td>28/11/2026</td>
+                <td>المصفوفة أحادية البعد وثنائيّته، وصنف Arrays، والحلقات المتداخلة</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- * المحاضرة 01: article لأنها وحدة مستقلة تُفهم وحدها (البند 4) -->
+        <article class="lecture" id="lec-01">
+          <p class="lec-num">المحاضرة 01</p>
+          <h2>مدخل إلى البرمجة كائنية التوجّه</h2>
+          <p>OOP أسلوب برمجة مبنيّ على <strong>الكائنات</strong>: كل كائن يجمع <strong>بيانات</strong> (attributes) و<strong>كودًا</strong> يعمل عليها (methods).</p>
+
+          <h3>الصنف والكائن</h3>
+          <!-- # قائمة نقطية: عناصر لا ترتيب بينها (البند 7) -->
+          <ul>
+            <li><strong>Object:</strong> وحدة تعمل وقت التشغيل، تمثّل شخصًا أو مكانًا أو حسابًا بنكيًّا.</li>
+            <li><strong>Class:</strong> نوع يعرّفه المبرمج، يجمع بيانات الكائن وكوده، وله ثلاثة أجزاء: الاسم، والمتغيّرات، والدوال.</li>
+          </ul>
+
+          <h3>المفاهيم الأربعة</h3>
+          <ul>
+            <li><strong>Encapsulation:</strong> جمع البيانات والدوال في صنف واحد، والتحكّم في الوصول بـ private وprotected وpublic.</li>
+            <li><strong>Abstraction:</strong> إخفاء تفاصيل التنفيذ وإظهار الضروري فقط، بـ abstract class وinterface.</li>
+            <li><strong>Inheritance:</strong> صنف يرث خصائص صنف آخر وسلوكه، فيُعاد استعمال الكود.</li>
+            <li><strong>Polymorphism:</strong> واجهة واحدة لأفعال مختلفة: overloading وقت الترجمة، وoverriding وقت التشغيل.</li>
+          </ul>
+
+          <h3>من الكتابة إلى التشغيل</h3>
+          <!-- # قائمة مرقّمة: الخطوات بترتيب ثابت (البند 7) -->
+          <ol>
+            <li>اكتب الكود في ملف <code>.java</code></li>
+            <li>ترجِمه بالأمر javac</li>
+            <li>شغّله بالأمر java</li>
+          </ol>
+
+          <h3>مثال: Encapsulation</h3>
+          <!-- * مربّع الكود: figure يجمع الكود باسمه -->
+          <figure class="code-box">
+            <figcaption>Car.java</figcaption>
+            <!-- ! pre يحفظ المسافات والأسطر كما كُتبت -->
+<pre><code>class Car {
+    private String model;
+
+    public void setModel(String model) { this.model = model; }
+    public String getModel() { return model; }
+}</code></pre>
+          </figure>
+
+          <h3>اختبر نفسك</h3>
+          <!-- * الأسئلة مطويّة: الجواب يظهر بالنقر على السؤال -->
+          <details class="q">
+            <summary>ما الفرق بين الصنف والكائن؟</summary>
+            <p>الصنف قالب يعرّف البيانات والدوال، والكائن نسخة فعلية منه تُنشأ وقت التشغيل.</p>
+          </details>
+          <details class="q">
+            <summary>ما نوعا Polymorphism؟</summary>
+            <p>Compile-time بالتحميل الزائد (overloading)، وRuntime بإعادة التعريف (overriding).</p>
+          </details>
+          <details class="q">
+            <summary>ما الفرق بين JDK وJRE وJVM؟</summary>
+            <p>JDK أدوات التطوير، وJRE بيئة التشغيل، وJVM الآلة التي تنفّذ الـ bytecode.</p>
+          </details>
+        </article>
+
+        <!-- * المحاضرة 02 -->
+        <article class="lecture" id="lec-02">
+          <p class="lec-num">المحاضرة 02</p>
+          <h2>الأصناف وأساسيات Java</h2>
+          <p>الصنف تعريف نوع من جزأين: كيف تُخزَّن البيانات، وما الدوال التي تعمل عليها.</p>
+
+          <h3>أجزاء الصنف</h3>
+          <ul>
+            <li><strong>Member variables:</strong> المتغيّرات المخزّنة داخل الصنف، ولا يُوصل إليها من خارجه عادةً.</li>
+            <li><strong>Methods:</strong> الدوال التي تُستدعى على الكائن.</li>
+            <li><strong>Constructor:</strong> يُستدعى تلقائيًّا عند إنشاء الكائن، باسم الصنف نفسه وبلا نوع إرجاع.</li>
+          </ul>
+
+          <h3>كلمات يجب تمييزها</h3>
+          <ul>
+            <li><strong>public / private:</strong> الأول يُوصل إليه من الخارج، والثاني لا.</li>
+            <li><strong>Accessor / Mutator:</strong> الأول يقرأ القيمة (get)، والثاني يعدّلها (set).</li>
+            <li><strong>static:</strong> الدالة أو المتغيّر متاح دون إنشاء كائن، مثل Math.PI.</li>
+            <li><strong>final:</strong> قيمة ثابتة لا تتغيّر بعد إسنادها.</li>
+          </ul>
+
+          <h3>مثال: المُنشئ</h3>
+          <figure class="code-box">
+            <figcaption>Date.java</figcaption>
+<pre><code>class Date {
+    private int day, month, year;
+
+    public Date(int d, int m, int y) {
+        day = d;
+        month = m;
+        year = y;
+    }
+}
+
+Date d = new Date(27, 1, 2003);</code></pre>
+          </figure>
+
+          <h3>اختبر نفسك</h3>
+          <details class="q">
+            <summary>ماذا يحدث إن لم نكتب أي مُنشئ؟</summary>
+            <p>تضع Java مُنشئًا افتراضيًّا بلا معاملات، يعطي المتغيّرات قيمًا افتراضية (int يصبح 0).</p>
+          </details>
+          <details class="q">
+            <summary>لماذا لا يصحّ <code>s[3] = 'p'</code> على String؟</summary>
+            <p>String ليس مصفوفة حروف، وهو immutable؛ فكل تغيير ينشئ كائنًا جديدًا، مثل <code>s.substring(0, 3) + "p!"</code>.</p>
+          </details>
+          <details class="q">
+            <summary>ما الفرق بين <code>x = 7</code> و<code>x == 7</code>؟</summary>
+            <p>الأول إسناد قيمة، والثاني مقارنة تعيد true أو false.</p>
+          </details>
+        </article>
+
+        <!-- * المحاضرة 03 -->
+        <article class="lecture" id="lec-03">
+          <p class="lec-num">المحاضرة 03</p>
+          <h2>هياكل البيانات في Java</h2>
+          <p>تجمع Java هياكل البيانات الجاهزة في إطار المجموعات (Collections Framework)، ولكل هيكل استعمال يناسبه.</p>
+
+          <h3>إطار المجموعات</h3>
+          <ul>
+            <li><strong>List:</strong> عناصر مرتّبة، ومنها ArrayList وLinkedList وVector.</li>
+            <li><strong>Set:</strong> عناصر بلا تكرار، ومنها HashSet وLinkedHashSet وTreeSet.</li>
+            <li><strong>Queue:</strong> الداخل أولًا يخرج أولًا (FIFO)، ومنها ArrayDeque وPriorityQueue.</li>
+            <li><strong>Map:</strong> أزواج مفتاح وقيمة، ومنها HashMap وTreeMap وHashtable.</li>
+          </ul>
+
+          <h3>هياكل غير خطية</h3>
+          <ul>
+            <li><strong>Graph:</strong> عقد وحواف، ويُمثَّل بقائمة تجاور أو مصفوفة تجاور.</li>
+            <li><strong>Tree:</strong> هيكل هرمي له جذر، ومنه الشجرة الثنائية.</li>
+            <li><strong>BST:</strong> شجرة ثنائية، الأصغر يسار العقدة والأكبر يمينها.</li>
+          </ul>
+
+          <h3>اختبر نفسك</h3>
+          <details class="q">
+            <summary>أيّ هيكل تختار لتخزين أسماء بلا تكرار؟</summary>
+            <p>Set، مثل HashSet، لأنه لا يقبل العنصر المكرّر.</p>
+          </details>
+          <details class="q">
+            <summary>هل كل Queue تتبع FIFO؟</summary>
+            <p>لا. PriorityQueue تُخرج العنصر الأعلى أولوية، لا الأقدم دخولًا.</p>
+          </details>
+          <details class="q">
+            <summary>ما طريقتا تمثيل المخطّط؟</summary>
+            <p>قائمة التجاور (Adjacency List)، ومصفوفة التجاور (Adjacency Matrix).</p>
+          </details>
+        </article>
+
+        <!-- * المحاضرة 04 -->
+        <article class="lecture" id="lec-04">
+          <p class="lec-num">المحاضرة 04</p>
+          <h2>المصفوفات والحلقات</h2>
+          <p>المصفوفة في Java كائن طوله ثابت بعد إنشائه، ويُعرف طوله بـ length بلا أقواس.</p>
+
+          <h3>أهم النقاط</h3>
+          <ul>
+            <li><strong>الطول ثابت:</strong> لا تكبر المصفوفة ولا تصغر بعد إنشائها.</li>
+            <li><strong>المقارنة:</strong> <code>==</code> لا تقارن المحتوى، بل Arrays.equals.</li>
+            <li><strong>الطباعة:</strong> println لا يطبع العناصر، بل Arrays.toString.</li>
+            <li><strong>ثنائية البعد:</strong> مصفوفة من مصفوفات؛ <code>arr.length</code> عدد الصفوف، و<code>arr[0].length</code> عدد الأعمدة.</li>
+          </ul>
+
+          <h3>مثال: حلقتان متداخلتان</h3>
+          <figure class="code-box">
+            <figcaption>Marks.java</figcaption>
+            <!-- ! &lt; تُكتب بدل الرمز < حتى لا يقرأه المتصفّح بداية وسم -->
+<pre><code>public class Marks {
+    public static void main(String[] args) {
+        int[][] marks = { {90, 85, 77}, {60, 95, 88} };
+
+        for (int i = 0; i &lt; marks.length; i++) {
+            for (int j = 0; j &lt; marks[i].length; j++) {
+                System.out.print(marks[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}</code></pre>
+          </figure>
+
+          <h3>اختبر نفسك</h3>
+          <details class="q">
+            <summary>ما الفرق بين <code>length</code> في المصفوفة و<code>length()</code> في String؟</summary>
+            <p>في المصفوفة خاصية بلا أقواس، وفي String دالة تُستدعى بالأقواس.</p>
+          </details>
+          <details class="q">
+            <summary>كيف تقارن مصفوفتين ثنائيتَي البعد وتطبعهما؟</summary>
+            <p>بـ Arrays.deepEquals للمقارنة، وArrays.deepToString للطباعة.</p>
+          </details>
+          <details class="q">
+            <summary>ما مخرج مثال Marks.java؟</summary>
+            <p>سطران: <code>90 85 77</code> ثم <code>60 95 88</code>، لأن الحلقة الداخلية تطبع الصفّ والخارجية تنزل سطرًا.</p>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- * التذييل: منسوخ من الرئيسية كما هو -->
+  <footer class="site-footer">
+    <div class="foot-cols">
+      <section>
+        <h2>عن المشروع</h2>
+        <p>مشروع عملي لمادة تقنيات الإنترنت وتصميم الويب 2، جامعة ابن سينا.</p>
+      </section>
+
+      <section>
+        <h2>روابط سريعة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="hci.html">HCI</a></li>
+          <li><a href="oop.html">OOP</a></li>
+          <li><a href="is.html">IS</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>المصادر</h2>
+        <p>الملخّصات مبنيّة على شرائح محاضرات المواد. ومرجع إضافي:
+          <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>الفريق</h2>
+        <p>ماجد عبده حسن آل مصلح · محمد عثمان علي محمد · أمجد خاطر بلتون</p>
+      </section>
+    </div>
+
+    <p class="copy">© 2026 قَبَس. جميع الحقوق محفوظة للفريق.</p>
+  </footer>
+</body>
+</html>

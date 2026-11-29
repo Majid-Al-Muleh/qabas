@@ -22,6 +22,11 @@ img {
   max-width: 100%;          /* # لا تتجاوز الصورة عرض حاويتها */
 }
 
+/* * شريط تمرير الصفحة: مقبض أزرق فاتح على مسار شفّاف */
+html {
+  scrollbar-color: #c9d5f2 transparent;
+}
+
 /* * رأس الموقع: الشعار في جهة، والتنقّل في الأخرى */
 .site-header {
   display: flex;
@@ -345,4 +350,307 @@ h2 {
   border-top: 1px solid rgba(255, 255, 255, 0.27);
   font-size: 13px;
   color: #c6d3ff;
+}
+
+
+/* ================================================== */
+/* * صفحات المواد: oop و hci و is                      */
+/* ================================================== */
+
+/* * الرموز داخل النصّ: خطّ الكود واتجاه من اليسار */
+code {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9em;
+  direction: ltr;
+  unicode-bidi: isolate;    /* ! يعزل الرمز فلا يقلبه الاتجاه العربي */
+}
+
+/* * المحتوى الرئيسي لصفحة المادة */
+.course-page {
+  padding: 20px 5% 64px;
+}
+
+/* * مسار التنقّل: أفقي، وبين عناصره علامة ‹ */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;         /* # بلا أرقام ظاهرة: الترتيب في الكود */
+  font-size: 14px;
+  color: #6b7285;
+}
+
+/* # li + li: كل عنصر يسبقه عنصر، أي كل العناصر إلا الأول */
+.breadcrumb li + li::before {
+  content: "‹";
+  margin-inline-end: 8px;
+  color: #9fb0d6;
+}
+
+.breadcrumb a {
+  color: #1f4fd1;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* * مقدّمة المادة: الأيقونة بجانب العنوان */
+.course-intro {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0 36px;
+  margin-bottom: 40px;
+  border-bottom: 2px dashed #d5ddeb;
+}
+
+.course-intro img {
+  flex-shrink: 0;           /* # لا تصغر الأيقونة إذا ضاق المكان */
+}
+
+.course-intro h1 {
+  font-size: 44px;          /* # أصغر من عنوان الرئيسية 52 */
+  margin-bottom: 8px;
+}
+
+.course-intro .lead {
+  margin-bottom: 0;         /* ! يلغي مسافة 28 التي في الرئيسية */
+}
+
+/* * التخطيط: الفهرس في جهة والمحتوى في الأخرى */
+.course-layout {
+  display: flex;
+  align-items: flex-start;  /* # الفهرس بطول محتواه، لا بطول الصفحة */
+  gap: 48px;
+}
+
+/* * الفهرس الجانبي: عمود بخطّ فاصل، يبقى ظاهرًا أثناء التمرير */
+.toc {
+  flex: 0 0 260px;          /* # عرض ثابت 260: لا يكبر ولا يصغر */
+  position: sticky;         /* ! يلتصق بأعلى الشاشة حين ينزل القارئ */
+  top: 16px;
+  max-height: calc(100vh - 32px);   /* ! لا يطول أكثر من الشاشة: 100vh ناقص 16 فوق و16 تحت */
+  overflow-y: auto;         /* # إن طال يُمرَّر وحده */
+  scrollbar-width: thin;    /* # شريط تمرير رفيع */
+  padding-inline-end: 20px;
+  border-inline-end: 1px solid #d5ddeb;   /* # الخطّ بين الفهرس والمحتوى */
+  font-size: 15px;
+  scrollbar-color: #c9d5f2 transparent;   /* # المقبض أزرق فاتح، والمسار شفّاف */
+}
+
+/* * عند المرور فوق الفهرس: المقبض بالأزرق الأساسي */
+.toc:hover {
+  scrollbar-color: #1f4fd1 transparent;
+}
+
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7285;
+  margin-bottom: 8px;
+}
+
+/* * كل رابط في الفهرس: خطّ جانبي شفّاف يحجز مكانه */
+.toc-top,
+.toc li a {
+  display: block;
+  padding: 4px 12px;
+  color: #1b1f2a;
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+}
+
+.toc-top:hover,
+.toc li a:hover {
+  color: #1f4fd1;
+  border-inline-start-color: #e8461e;    /* # يظهر الخطّ الأحمر عند المرور */
+  background-color: #f7f9fe;
+}
+
+.toc-top {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* * المحاضرة في الفهرس: مجموعة تُطوى */
+.toc details {
+  margin-block: 2px;
+}
+
+.toc summary {
+  padding: 4px 0;
+  font-weight: 700;
+  color: #1f4fd1;
+  cursor: pointer;          /* # يد عند المرور: قابل للنقر */
+}
+
+.toc ol {
+  list-style: none;         /* # بلا أرقام: العناوين تكفي */
+  margin: 2px 0 10px;
+  margin-inline-start: 6px;
+  border-inline-start: 1px solid #eef2fd;   /* # خطّ الشجرة تحت المحاضرة */
+}
+
+/* ! أول رابط في كل محاضرة: عنوانها، فهو أثقل قليلًا */
+.toc li:first-child a {
+  font-weight: 600;
+}
+
+/* * المسافة بين الأقسام */
+.course-content section,
+.lecture {
+  margin-bottom: 56px;
+}
+
+/* * المحاضرة: خطّ خفيف فوقها يفصلها عمّا قبلها */
+.lecture {
+  padding-top: 32px;
+  border-top: 2px solid #eef2fd;
+}
+
+.lec-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8461e;
+}
+
+.lecture h3 {
+  font-size: 20px;
+  color: #1b1f2a;
+  margin: 28px 0 10px;
+}
+
+.lecture p,
+.lecture ul,
+.lecture ol {
+  max-width: 42em;          /* # سطر لا يطول كثيرًا */
+}
+
+.lecture ul,
+.lecture ol {
+  padding-inline-start: 24px;   /* # مكان النقاط والأرقام */
+}
+
+.lecture li {
+  margin-block: 6px;
+}
+
+/* * جدول المحاضرات */
+table {
+  width: 100%;
+  margin-top: 16px;
+  font-size: 15px;
+  border-collapse: collapse;   /* # حدّ واحد بين الخليتين بدل حدّين */
+}
+
+caption {
+  text-align: start;
+  font-size: 14px;
+  color: #6b7285;
+  margin-bottom: 8px;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: start;        /* # يمينًا في الصفحة العربية */
+  vertical-align: top;
+  border-bottom: 1px solid #d5ddeb;
+}
+
+th {
+  background-color: #1f4fd1;
+  color: #ffffff;
+}
+
+tbody tr:hover {
+  background-color: #f7f9fe;
+}
+
+td a {
+  color: #1f4fd1;
+}
+
+/* * مربّع الكود: نافذة محرّر صغيرة */
+.code-box {
+  direction: ltr;           /* ! الكود من اليسار، فالخطّ الجانبي يسارًا */
+  margin: 12px 0 8px;
+  background-color: #f7f9fe;
+  border: 1px solid #d5ddeb;
+  border-inline-start: 4px solid #1f4fd1;
+  border-radius: 6px;
+  overflow: hidden;         /* # الزوايا المستديرة تقصّ ما بداخلها */
+}
+
+/* * شريط اسم الملف */
+.code-box figcaption {
+  display: flex;
+  align-items: center;
+  gap: 44px;                /* # مكان النقاط الثلاث */
+  padding: 8px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: #6b7285;
+  background-color: #eef2fd;
+  border-bottom: 1px solid #d5ddeb;
+}
+
+/* # نقطة حمراء، وظلّاها نقطتان أصفر وأزرق */
+.code-box figcaption::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #e8461e;
+  box-shadow: 16px 0 0 #ffb020, 32px 0 0 #1f4fd1;
+}
+
+.code-box pre {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: auto;         /* # السطر الطويل يُمرَّر أفقيًّا */
+  user-select: all;         /* ? نقرة واحدة تحدّد الكود كله للنسخ */
+}
+
+.code-box code {
+  font-size: 1em;           /* ! يلغي 0.9em: الحجم من pre */
+}
+
+/* * الأسئلة المطويّة */
+.q {
+  max-width: 42em;
+  margin-block: 10px;
+  border: 1px solid #d5ddeb;
+  border-inline-start: 3px solid #e8461e;   /* # الخطّ الأحمر كأسئلة الرئيسية */
+  border-radius: 4px;
+}
+
+.q summary {
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q summary:hover {
+  color: #1f4fd1;
+}
+
+/* # [open]: السؤال وهو مفتوح */
+.q[open] summary {
+  color: #1f4fd1;
+  border-bottom: 1px dashed #d5ddeb;
+}
+
+.q p {
+  padding: 10px 16px;
+  color: #3e4557;
+}
+
+/* ? إطار التنقّل بلوحة المفاتيح على عناوين details */
+summary:focus-visible {
+  outline: 3px solid #1f4fd1;
+  outline-offset: 2px;
 }
