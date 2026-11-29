@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!-- * اللغة العربية، والاتجاه من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- # الرأس نفسه في الرئيسية، ولا يتغيّر إلا الوصف والعنوان -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قبس: قبس: ملخّص مراجعة لمادة التفاعل بين الإنسان والحاسوب (HCI)، مع أسئلة للاختبار الذاتي">
+  <title>قبس — التفاعل بين الإنسان والحاسوب (HCI)</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- * رأس الموقع: منسوخ من الرئيسية، و active على HCI -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار قبس: شعلة فوق ثلاث صفحات" width="44" height="44">
+      <span class="brand-name">قَبَس</span>
+    </a>
+
+    <nav aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="index.html">الرئيسية</a></li>
+        <!-- ! الصفحة الحالية -->
+        <li><a class="active" href="hci.html">HCI</a></li>
+        <li><a href="oop.html">OOP</a></li>
+        <li><a href="is.html">IS</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="course-page">
+
+    <!-- * مسار التنقّل: قائمة مرقّمة لأن ترتيبه مهمّ (البند 7) -->
+    <nav class="breadcrumb" aria-label="مسار التنقّل">
+      <ol>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#courses">المواد</a></li>
+        <!-- # الصفحة الحالية: نصّ لا رابط -->
+        <li aria-current="page">HCI</li>
+      </ol>
+    </nav>
+
+    <!-- * مقدّمة المادة: العنوان الوحيد h1 في الصفحة (البند 5) -->
+    <section class="course-intro">
+      <img src="images/icon-hci.svg" alt="أيقونة شاشة ومؤشّر" width="64" height="64">
+      <div>
+        <p class="kicker">ملخّص مراجعة · المحاضرتان 01 و03</p>
+        <h1>التفاعل بين الإنسان والحاسوب</h1>
+        <p class="lead">كيف يتعامل الإنسان مع الحاسوب والأنظمة، وكيف نصمّم الواجهات ونقيّمها ليُنجز المستخدم مهمته بسهولة ووضوح وسرعة وأمان.</p>
+      </div>
+    </section>
+
+    <!-- * التخطيط: فهرس جانبي + المحتوى -->
+    <div class="course-layout">
+
+      <!-- * الفهرس الجانبي: aside لأنه محتوى مساعد (البند 4) -->
+      <aside class="toc" aria-label="فهرس الصفحة">
+        <p class="toc-title">في هذه الصفحة</p>
+
+        <!-- # رابط مفرد خارج المحاضرات -->
+        <a class="toc-top" href="#lectures">جدول المحاضرات</a>
+
+        <!-- * كل محاضرة مجموعة تُطوى: العنوان رابط، وتحته موضوعاتها -->
+        <details open>
+          <summary>المحاضرة 01</summary>
+          <ol>
+            <li><a href="#lec-01">مدخل إلى HCI</a></li>
+            <li><a href="#l1-1">عناصر التفاعل وجودة النظام</a></li>
+            <li><a href="#l1-2">دورة التصميم وقياس الجودة</a></li>
+            <li><a href="#l1-3">مثال من الحياة</a></li>
+            <li><a href="#l1-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>المحاضرة 03</summary>
+          <ol>
+            <li><a href="#lec-03">الإدراك وعرض المعلومات</a></li>
+            <li><a href="#l3-1">الإدراك والانتباه والذاكرة العاملة</a></li>
+            <li><a href="#l3-2">مبادئ Gestalt والتسلسل البصري</a></li>
+            <li><a href="#l3-3">مثال من الحياة</a></li>
+            <li><a href="#l3-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <div class="course-content">
+
+        <!-- * جدول المحاضرات (البند 6) -->
+        <section id="lectures">
+          <h2>جدول المحاضرات</h2>
+          <table>
+            <caption>محاضرات المادة التي يغطّيها الملخّص</caption>
+            <thead>
+              <tr>
+                <th scope="col">رقم</th>
+                <th scope="col">العنوان</th>
+                <th scope="col">التاريخ</th>
+                <th scope="col">أهم الموضوعات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01</td>
+                <td><a href="#lec-01">Introduction to HCI</a></td>
+                <td>18/10/2026</td>
+                <td>عناصر التفاعل، وقابلية الاستخدام، ودورة التصميم، والقياس</td>
+              </tr>
+              <tr>
+                <td>03</td>
+                <td><a href="#lec-03">Human Perception and Information Presentation</a></td>
+                <td>01/11/2026</td>
+                <td>الانتباه، والذاكرة العاملة، وGestalt، والتسلسل البصري</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- * المحاضرة 01 -->
+        <article class="lecture" id="lec-01">
+          <p class="lec-num">المحاضرة 01</p>
+          <h2>مدخل إلى التفاعل بين الإنسان والحاسوب</h2>
+          <p>HCI يدرس الأنظمة التفاعلية ويصمّمها ويقيّمها، ليُنجز المستخدم هدفه <strong>بدقّة وكفاءة وأمان</strong>، لا ليبدو النظام جميلًا فقط.</p>
+
+          <h3 id="l1-1">عناصر التفاعل وجودة النظام</h3>
+          <ul>
+            <li><strong>User:</strong> المستخدم أو المجموعة التي تستعمل النظام، بقدراتها وخبراتها وأهدافها.</li>
+            <li><strong>Task:</strong> المهمة أو النشاط الذي يريد المستخدم إنجازه بالنظام.</li>
+            <li><strong>Interface:</strong> ما يظهر على الشاشة من أزرار ومحتوى يتعامل معه المستخدم ويستجيب له.</li>
+            <li><strong>Context و Outcome:</strong> السياق الذي يُستعمل فيه النظام (الجهاز والمكان والوقت)، والنتيجة: هل تحقّق الهدف وكيف كانت التجربة.</li>
+            <li><strong>Usability:</strong> قابلية الاستخدام: هل يُنجز المستخدم المهمة بشكل صحيح، وبسرعة، وبراحة.</li>
+          </ul>
+
+          <h3 id="l1-2">دورة التصميم وقياس الجودة</h3>
+          <ul>
+            <li><strong>Iterate:</strong> نعدّل التصميم ونحسّنه بناءً على التجربة والملاحظات بعد اختباره مع المستخدمين.</li>
+            <li><strong>Task completion rate:</strong> نسبة المحاولات التي يُكمل فيها المستخدم المهمة إلى آخرها.</li>
+            <li><strong>Error rate:</strong> عدد الأخطاء التي تقع أثناء الاستعمال، أو أنواعها.</li>
+            <li><strong>Learnability:</strong> سرعة أن يتعلّم المستخدم الجديد النظام ويصير فعّالًا فيه.</li>
+          </ul>
+
+          <h3 id="l1-3">مثال من الحياة</h3>
+          <p>طالب يسلّم واجبًا في موقع الجامعة: وضوح مكان رفع الملف وزرّ الإرسال هو <strong>Usability</strong>، والرسالة التي تقول «تمّ استلام الملف الساعة كذا» تغذية راجعة واضحة (Feedback)، فلا يشكّ الطالب هل سُلّم الواجب أم لا.</p>
+
+          <h3 id="l1-q">اختبر نفسك</h3>
+          <details class="q">
+            <summary>ما الفرق بين Usefulness و Usability؟</summary>
+            <p>Usefulness أن يقدّم النظام ما يحتاجه المستخدم فعلًا، وUsability أن يكون استعماله سهلًا ومريحًا وفعّالًا.</p>
+          </details>
+          <details class="q">
+            <summary>لماذا نكرّر خطوات التصميم (Iteration)؟</summary>
+            <p>لأن المستخدم قد يتصرّف بخلاف توقّعات المصمّم، فالتجربة تبيّن ما يجب تعديله في التصميم أو المتطلبات.</p>
+          </details>
+          <details class="q">
+            <summary>لماذا لا يكفي مقياس واحد للحكم على جودة التفاعل؟</summary>
+            <p>لأن كل مقياس يبيّن جانبًا واحدًا، فنجمع بين الأرقام والملاحظة وكلام المستخدم نفسه.</p>
+          </details>
+        </article>
+
+        <!-- * المحاضرة 03 -->
+        <article class="lecture" id="lec-03">
+          <p class="lec-num">المحاضرة 03</p>
+          <h2>الإدراك البشري وعرض المعلومات</h2>
+          <p>كيف يرى المستخدم الشاشة ويتذكّر ما فيها، وكيف نرتّب العناصر ليظهر <strong>المعنى والأولوية</strong>.</p>
+
+          <h3 id="l3-1">الإدراك والانتباه والذاكرة العاملة</h3>
+          <ul>
+            <li><strong>Selective attention:</strong> تركيز المستخدم على أشياء معيّنة في الشاشة المزدحمة دون أن يتشتّت بالباقي.</li>
+            <li><strong>Working memory:</strong> الذاكرة المؤقّتة المحدودة التي يحمل فيها المستخدم المعلومة وهو يؤدّي المهمة.</li>
+            <li><strong>Recognition over recall:</strong> الخيارات الظاهرة أمام المستخدم يختار منها، وهذا أسهل من أن يتذكّرها من ذاكرته.</li>
+          </ul>
+
+          <h3 id="l3-2">مبادئ Gestalt والتسلسل البصري</h3>
+          <ul>
+            <li><strong>Proximity:</strong> العناصر المتقاربة يفهمها المستخدم على أنها مترابطة.</li>
+            <li><strong>Similarity:</strong> العناصر المتشابهة في الشكل يتوقّع أنها تؤدّي العمل نفسه.</li>
+            <li><strong>Visual hierarchy:</strong> ترتيب العناوين والأزرار والمسافات ليظهر المهمّ أولًا ولا يتوه المستخدم.</li>
+          </ul>
+
+          <h3 id="l3-3">مثال من الحياة</h3>
+          <p>حين تملأ استمارة طويلة في موقع: جمع الحقول المتشابهة متقاربة، وإبراز الزرّ الأساسي وحده، يريح ذهنك ولا يحمّل ذاكرتك. وحين تخطئ في خانة، تظهر رسالة واضحة بجانبها بدل أن تتلوّن بالأحمر فقط.</p>
+
+          <h3 id="l3-q">اختبر نفسك</h3>
+          <details class="q">
+            <summary>لماذا يكون Recognition أسهل على المستخدم من Recall؟</summary>
+            <p>لأن الذاكرة العاملة محدودة، والخيار الظاهر أمامه أريح من أن يبحث عنه في ذاكرته.</p>
+          </details>
+          <details class="q">
+            <summary>كيف نطبّق Proximity في تصميم شاشة؟</summary>
+            <p>نقرّب الحقول والعناوين المرتبطة بالمهمة نفسها، ونترك مسافة فارغة تفصلها عن غيرها.</p>
+          </details>
+          <details class="q">
+            <summary>لماذا لا نعتمد على اللون الأحمر وحده لنبيّن وجود خطأ؟</summary>
+            <p>لأن بعض الناس عندهم عمى ألوان أو ضعف نظر، فنكتب رسالة واضحة أو نضع أيقونة يفهمها الجميع.</p>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- * التذييل: منسوخ من الرئيسية كما هو -->
+  <footer class="site-footer">
+    <div class="foot-cols">
+      <section>
+        <h2>عن المشروع</h2>
+        <p>مشروع عملي لمادة تقنيات الإنترنت وتصميم الويب 2، جامعة ابن سينا.</p>
+      </section>
+
+      <section>
+        <h2>روابط سريعة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="hci.html">HCI</a></li>
+          <li><a href="oop.html">OOP</a></li>
+          <li><a href="is.html">IS</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>المصادر</h2>
+        <p>الملخّصات مبنيّة على شرائح محاضرات المواد. ومرجع إضافي:
+          <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>الفريق</h2>
+        <p>ماجد عبده حسن آل مصلح · محمد عثمان علي محمد · أمجد خاطر بلتون</p>
+      </section>
+    </div>
+
+    <p class="copy">© 2026 قَبَس. جميع الحقوق محفوظة للفريق.</p>
+  </footer>
+</body>
+</html>

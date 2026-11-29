@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- * اللغة العربية، والاتجاه من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- # الرأس نفسه في الرئيسية، ولا يتغيّر إلا الوصف والعنوان -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قبس: قبس: ملخّص مراجعة لمادة مقدّمة في نظم المعلومات (IS)، مع أسئلة للاختبار الذاتي">
+  <title>قبس — مقدّمة في نظم المعلومات (IS)</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- * رأس الموقع: منسوخ من الرئيسية، و active على IS -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.svg" alt="شعار قبس: شعلة فوق ثلاث صفحات" width="44" height="44">
+      <span class="brand-name">قَبَس</span>
+    </a>
+
+    <nav aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="hci.html">HCI</a></li>
+        <li><a href="oop.html">OOP</a></li>
+        <!-- ! الصفحة الحالية -->
+        <li><a class="active" href="is.html">IS</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="course-page">
+
+    <!-- * مسار التنقّل: قائمة مرقّمة لأن ترتيبه مهمّ (البند 7) -->
+    <nav class="breadcrumb" aria-label="مسار التنقّل">
+      <ol>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#courses">المواد</a></li>
+        <!-- # الصفحة الحالية: نصّ لا رابط -->
+        <li aria-current="page">IS</li>
+      </ol>
+    </nav>
+
+    <!-- * مقدّمة المادة: العنوان الوحيد h1 في الصفحة (البند 5) -->
+    <section class="course-intro">
+      <img src="images/icon-is.svg" alt="أيقونة قاعدة بيانات" width="64" height="64">
+      <div>
+        <p class="kicker">ملخّص مراجعة · المحاضرة 02</p>
+        <h1>مقدّمة في نظم المعلومات</h1>
+        <p class="lead">أنواع نظم المعلومات في المنظّمات، وكيف تتحوّل البيانات اليومية إلى تقارير تدعم المديرين وقراراتهم.</p>
+      </div>
+    </section>
+
+    <!-- * التخطيط: فهرس جانبي + المحتوى -->
+    <div class="course-layout">
+
+      <!-- * الفهرس الجانبي: aside لأنه محتوى مساعد (البند 4) -->
+      <aside class="toc" aria-label="فهرس الصفحة">
+        <p class="toc-title">في هذه الصفحة</p>
+
+        <!-- # رابط مفرد خارج المحاضرات -->
+        <a class="toc-top" href="#lectures">جدول المحاضرات</a>
+
+        <!-- * كل محاضرة مجموعة تُطوى: العنوان رابط، وتحته موضوعاتها -->
+        <details open>
+          <summary>المحاضرة 02</summary>
+          <ol>
+            <li><a href="#lec-02">أنواع نظم المعلومات</a></li>
+            <li><a href="#l2-1">نظم المؤسّسة: تسجيل العمل اليومي</a></li>
+            <li><a href="#l2-2">نظم الإدارة: من البيانات إلى القرار</a></li>
+            <li><a href="#l2-3">مثال من الحياة</a></li>
+            <li><a href="#l2-q">اختبر نفسك</a></li>
+          </ol>
+        </details>
+      </aside>
+
+      <div class="course-content">
+
+        <!-- * جدول المحاضرات (البند 6) -->
+        <section id="lectures">
+          <h2>جدول المحاضرات</h2>
+          <table>
+            <caption>محاضرات المادة التي يغطّيها الملخّص</caption>
+            <thead>
+              <tr>
+                <th scope="col">رقم</th>
+                <th scope="col">العنوان</th>
+                <th scope="col">التاريخ</th>
+                <th scope="col">أهم الموضوعات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>02</td>
+                <td><a href="#lec-02">Types of Information Systems &amp; Organizations</a></td>
+                <td>29/10/2026</td>
+                <td>TPS وERP، وMIS وDSS</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- * المحاضرة 02 -->
+        <article class="lecture" id="lec-02">
+          <p class="lec-num">المحاضرة 02</p>
+          <h2>أنواع نظم المعلومات في المنظّمات</h2>
+          <p>نظام المعلومات ليس نوعًا واحدًا، بل عائلة أنظمة، لكلٍّ منها <strong>وظيفة</strong> يخدمها في المنظّمة: من تسجيل البيع اليومي إلى دعم قرارات المديرين.</p>
+
+          <h3 id="l2-1">نظم المؤسّسة: تسجيل العمل اليومي</h3>
+          <ul>
+            <li><strong>Transaction:</strong> المعاملة: أي تبادل له علاقة بالعمل، كدفع راتب موظف أو بيع لعميل.</li>
+            <li><strong>TPS:</strong> نظام يُنفّذ المعاملات اليومية الروتينية ويسجّلها، مثل المبيعات والرواتب.</li>
+            <li><strong>ERP:</strong> نظام يربط عمليات الأقسام المختلفة وبياناتها في منصّة مركزية واحدة، للمنظّمة كلها وإن تعدّدت فروعها.</li>
+          </ul>
+
+          <h3 id="l2-2">نظم الإدارة: من البيانات إلى القرار</h3>
+          <ul>
+            <li><strong>MIS:</strong> نظام يقدّم للمديرين تقارير دورية منظّمة لمتابعة الأداء، ويأخذ بياناته ممّا سجّله TPS.</li>
+            <li><strong>DSS:</strong> نظام يساعد متّخذ القرار على تحليل البيانات والسيناريوهات لمشكلة محدّدة.</li>
+            <li><strong>مكوّنات DSS:</strong> قاعدة النماذج (Model base)، وقاعدة البيانات (Database)، والواجهة التي يحاور بها المستخدم النظام (Dialogue manager).</li>
+          </ul>
+
+          <h3 id="l2-3">مثال من الحياة</h3>
+          <p>نظام الكاشير في السوبرماركت يسجّل كل عملية بيع لحظة بلحظة، وهذا <strong>TPS</strong>. ثم يصل مدير الفرع تقرير شهري بإجمالي المبيعات والأرباح، وهذا <strong>MIS</strong>.</p>
+
+          <h3 id="l2-q">اختبر نفسك</h3>
+          <details class="q">
+            <summary>ما الفرق الجوهري بين TPS و MIS؟</summary>
+            <p>TPS يسجّل العمليات اليومية التفصيلية، وMIS يجمع هذه البيانات ليقدّم تقارير دورية ملخّصة للمديرين.</p>
+          </details>
+          <details class="q">
+            <summary>ما الفرق بين MIS و DSS؟</summary>
+            <p>MIS يقدّم معلومات روتينية متكرّرة، وDSS يدعم قرارًا في مشكلة محدّدة، مثل: هل نفتح فرعًا جديدًا؟</p>
+          </details>
+          <details class="q">
+            <summary>ما الفرق بين TPS و ERP؟</summary>
+            <p>TPS يركّز على تسجيل المعاملات وقد يكون لكل قسم نظامه، وERP يجمع عمليات المنظّمة كلها في نظام واحد متكامل.</p>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- * التذييل: منسوخ من الرئيسية كما هو -->
+  <footer class="site-footer">
+    <div class="foot-cols">
+      <section>
+        <h2>عن المشروع</h2>
+        <p>مشروع عملي لمادة تقنيات الإنترنت وتصميم الويب 2، جامعة ابن سينا.</p>
+      </section>
+
+      <section>
+        <h2>روابط سريعة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="hci.html">HCI</a></li>
+          <li><a href="oop.html">OOP</a></li>
+          <li><a href="is.html">IS</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>المصادر</h2>
+        <p>الملخّصات مبنيّة على شرائح محاضرات المواد. ومرجع إضافي:
+          <a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>الفريق</h2>
+        <p>ماجد عبده حسن آل مصلح · محمد عثمان علي محمد · أمجد خاطر بلتون</p>
+      </section>
+    </div>
+
+    <p class="copy">© 2026 قَبَس. جميع الحقوق محفوظة للفريق.</p>
+  </footer>
+</body>
+</html>
