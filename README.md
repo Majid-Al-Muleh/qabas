@@ -60,6 +60,13 @@ qabas/
 | محمد عثمان علي محمد | محتوى صفحة HCI |
 | أمجد خاطر بلتون | محتوى صفحة IS |
 
+## المخطّط (Wireframe)
+
+![الرئيسية](images/wireframe-1-home.jpeg)
+![صفحة المادة](images/wireframe-2-course.jpeg)
+![التواصل](images/wireframe-3-contact.jpeg)
+![خريطة التنقّل](images/wireframe-4-nav.jpeg)
+
 ## لاحقًا
 
 نسخة بـ Flask فيها اختبارات بالدرجات، وإرسال حقيقي للنموذج، وصفحات لمواد أخرى.
